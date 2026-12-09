@@ -9,4 +9,6 @@ type ClienteRepository interface {
 	AtualizarEmail(nome string, novoEmail string) bool
 	Inativar(id int) bool
 	ListarAtivos() []*models.Cliente
+	Reativar(id int) bool
+	Excluir(id int) bool
 }

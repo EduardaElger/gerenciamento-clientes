@@ -76,5 +76,25 @@ func (r *ClienteRepositoryMemoria) ListarAtivos() []*models.Cliente {
 	return clientesAtivos
 }
 
+func (r *ClienteRepositoryMemoria) Reativar(id int) bool {
+	cliente, existe := r.clientes[id]
+	if !existe || cliente == nil {
+		return false
+	}
+
+	cliente.Ativo = true
+	return true
+}
+
+func (r *ClienteRepositoryMemoria) Excluir(id int) bool {
+	cliente, existe := r.clientes[id]
+	if !existe || cliente == nil {
+		return false
+	}
+
+	delete(r.clientes, id)
+	return true
+}
+
 // Verifica em tempo de compilação se a struct implementa a interface.
 var _ ClienteRepository = (*ClienteRepositoryMemoria)(nil)
